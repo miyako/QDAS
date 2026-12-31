@@ -1,8 +1,8 @@
 {
-  "name": "4d-component-template",
+  "name": "qdas",
   "version": "0.1.0",
   "private": true,
-  "description": "Deterministic UTF-8 greeting example",
+  "description": "Read and write Q-DAS ASCII Transfer Format files (DFQ, DFD+DFX)",
   "license": "MIT",
   "tool": {
     "platform": "macos",

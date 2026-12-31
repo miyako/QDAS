@@ -1,10 +1,11 @@
 {
   "schema": 1,
-  "initialized": false,
-  "repository": "4d-component-template",
-  "namespace": "TemplateCLI",
-  "cli": "component-cli",
-  "language": null,
-  "feature": "Deterministic UTF-8 greeting example",
-  "version": "0.1.0"
+  "initialized": true,
+  "repository": "qdas",
+  "namespace": "QDAS",
+  "cli": "qdas-cli",
+  "language": "go",
+  "feature": "Read and write Q-DAS ASCII Transfer Format files (DFQ, DFD+DFX)",
+  "version": "0.1.0",
+  "feature_class": "Transfer"
 }

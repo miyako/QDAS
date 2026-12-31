@@ -1,208 +1,168 @@
+"""Build qdas-cli with the installed Go toolchain and check its file contract."""
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
-
 ROOT = Path(__file__).resolve().parents[1]
-STARTERS = ROOT / "cli-starters"
-ERROR = (
-    b'{"protocol":1,"error":{"code":"invalid_arguments","message":'
-    b'"expected greet --name <non-empty UTF-8 name> or --version"}}\n'
-)
+RESOURCES = ROOT / "tests/host/Resources"
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
+from build_cli import smoke_test  # noqa: E402
+from make_fixtures import CHARSETS, FIXTURES, encode  # noqa: E402
 
 
-def json_line(value):
-    return (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
-
-
-class ContractTests:
+class NativeContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         selected = os.environ.get("TEST_CLI_LANGUAGE")
-        if selected not in (None, "none", "go", "rust", "cpp"):
-            raise RuntimeError("TEST_CLI_LANGUAGE must be none, go, rust, or cpp")
-        if selected == "none":
-            raise unittest.SkipTest("CLI toolchains disabled by TEST_CLI_LANGUAGE=none")
-        if selected is not None and selected != cls.language:
-            raise unittest.SkipTest("TEST_CLI_LANGUAGE selects " + selected)
-
-        config_path = ROOT / "template.json"
-        config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
-        initialized = config.get("initialized", False) or (ROOT / "cli").is_dir()
-        if initialized:
-            configured = config.get("language")
-            if configured not in ("go", "rust", "cpp"):
-                raise RuntimeError("initialized template.json must configure a CLI language")
-            if configured != cls.language:
-                if selected is not None:
-                    raise RuntimeError(
-                        "TEST_CLI_LANGUAGE selects " + selected
-                        + " but template.json configures " + configured
-                    )
-                raise unittest.SkipTest("initialized template selects " + configured)
-            original = ROOT / "cli"
-            executable_name = config["cli"]
-        else:
-            original = STARTERS / cls.language
-            executable_name = "component-cli"
-        if not original.is_dir():
-            raise RuntimeError("missing CLI source directory: " + str(original))
-
-        def unavailable(message):
-            if selected is not None:
-                raise RuntimeError("selected " + cls.language + " toolchain unavailable: " + message)
-            raise unittest.SkipTest("unavailable toolchain: " + message)
-
-        missing = [tool for tool in cls.tools if shutil.which(tool) is None]
-        if missing:
-            unavailable(", ".join(missing))
-        compiler = None
-        if cls.language == "cpp" and os.name != "nt":
-            compiler = next(
-                (shutil.which(tool) for tool in ("c++", "g++", "clang++") if shutil.which(tool)),
-                None,
-            )
-            if compiler is None:
-                unavailable("C++17 compiler")
-        scratch = tempfile.TemporaryDirectory(prefix=".cli-test path ", dir=Path(__file__).parent)
+        if selected not in (None, "go"):
+            raise unittest.SkipTest("TEST_CLI_LANGUAGE=" + selected)
+        if shutil.which("go") is None:
+            if selected:
+                raise RuntimeError("selected go toolchain unavailable")
+            raise unittest.SkipTest("go is not installed")
+        scratch = tempfile.TemporaryDirectory(prefix="qdas 日本語 ' ")
         cls.addClassCleanup(scratch.cleanup)
-        root = Path(scratch.name)
-        source = root / "source"
-        shutil.copytree(original, source)
-        environment = os.environ.copy()
-        executable_name += ".exe" if os.name == "nt" else ""
-        execution_directory = root / "executables with spaces"
-        execution_directory.mkdir()
-        cls.executable = execution_directory / executable_name
-        if cls.language == "go":
-            environment.pop("GOOS", None)
-            environment.pop("GOARCH", None)
-            environment["CGO_ENABLED"] = "0"
-            environment.update(
-                GOCACHE=str(root / "go-cache"),
-                GOPATH=str(root / "go-path"),
-                GOTOOLCHAIN="local",
-                GOPROXY="off",
-                GOSUMDB="off",
-            )
-            commands = [["go", "build", "-o", str(cls.executable), "."]]
-        elif cls.language == "rust":
-            environment.pop("CARGO_BUILD_TARGET", None)
-            environment["CARGO_TARGET_DIR"] = str(root / "target")
-            built_executable = root / "target" / "release" / executable_name
-            commands = [["cargo", "build", "--release", "--locked"]]
-        else:
-            build = root / "build"
-            built_executable = build / executable_name
-            commands = [
-                ["cmake", "-S", str(source), "-B", str(build),
-                 "-DCMAKE_BUILD_TYPE=Release",
-                 *([] if os.name == "nt" else ["-DCMAKE_CXX_COMPILER=" + compiler]),
-                 *(["-A", "x64"] if os.name == "nt" else [])],
-                ["cmake", "--build", str(build), "--config", "Release"],
-            ]
-        for command in commands:
-            # A cold release build can take several minutes on hosted runners.
-            result = subprocess.run(
-                command, cwd=source, env=environment, capture_output=True, timeout=900
-            )
-            if result.returncode:
-                raise RuntimeError(
-                    "build failed: " + repr(command) + "\n"
-                    + result.stdout.decode("utf-8", errors="replace")
-                    + result.stderr.decode("utf-8", errors="replace")
-                )
-        if cls.language == "cpp" and not built_executable.exists():
-            built_executable = build / "Release" / executable_name
-        if cls.language != "go":
-            shutil.copy2(built_executable, cls.executable)
+        cls.scratch = Path(scratch.name)
+        cls.executable = cls.scratch / ("qdas cli.exe" if os.name == "nt" else "qdas cli")
+        environment = dict(os.environ, CGO_ENABLED="0", GOTOOLCHAIN="local", GOPROXY="off")
+        environment.pop("GOOS", None)
+        environment.pop("GOARCH", None)
+        for command in (["go", "build", "-o", str(cls.executable), "."], ["go", "test", "."]):
+            subprocess.run(command, cwd=ROOT / "cli", env=environment, check=True, timeout=600)
 
-    def assert_result(self, arguments, status, stdout, stderr):
-        result = subprocess.run(
-            [os.fspath(self.executable), *arguments], capture_output=True, timeout=10
-        )
-        self.assertEqual(result.returncode, status)
-        self.assertEqual(result.stdout, stdout)
-        self.assertEqual(result.stderr, stderr)
+    def run_cli(self, *args, status=0):
+        result = subprocess.run([str(self.executable), *map(str, args)], capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, status, result)
+        stream, other = (result.stderr, result.stdout) if status else (result.stdout, result.stderr)
+        self.assertEqual(other, b"")
+        self.assertTrue(stream.endswith(b"\n") and stream.count(b"\n") == 1)
+        return json.loads(stream)
+
+    def folder(self):
+        return Path(tempfile.mkdtemp(dir=self.scratch))
+
+    def document(self, folder, value):
+        path = folder / "document.json"
+        path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+        return path
+
+    def test_contract_vectors(self):
+        version = json.loads((ROOT / "template.json").read_text())["version"]
+        smoke_test(self.executable, version, ROOT / "tests/cli-contract.json")
 
     def test_version(self):
-        self.assert_result(["--version"], 0, b'{"protocol":1,"version":"0.1.0"}\n', b"")
+        result = subprocess.run([str(self.executable), "--version"], capture_output=True, timeout=20)
+        self.assertEqual(result.stdout, b'{"protocol":1,"version":"0.1.0"}\n')
 
-    def test_name(self):
-        self.assertIn(" ", str(self.executable))
-        name = '😀 "quoted" \\backslash; \'$()\''
-        self.assert_result(
-            ["greet", "--name", name], 0,
-            json_line({"protocol": 1, "message": "Hello, " + name + "!"}), b"",
-        )
+    def test_fixtures_match_their_generator(self):
+        for name, text in FIXTURES.items():
+            self.assertEqual((RESOURCES / name).read_bytes(), encode(text, CHARSETS.get(name, "cp1252")), name)
 
-    def test_names(self):
-        names = [
-            "World", "two words", " ", " leading and trailing ",
-            "世界 café 😀", 'a"b\\c', "line\nbreak", "\t\r\b\f",
-            "".join(chr(value) for value in range(1, 32)),
-            "<>&/\u2028\u2029", "\u007f\u0080\u07ff\u0800\uffff\U0010ffff",
-            "--version", "$(echo not-executed); `echo nope`",
-        ]
-        for name in names:
-            with self.subTest(name=name):
-                self.assert_result(
-                    ["greet", "--name", name], 0,
-                    json_line({"protocol": 1, "message": "Hello, " + name + "!"}), b"",
-                )
+    def test_host_contract_cases_are_real_output(self):
+        cases = json.loads((ROOT / "tests/host/contract.json").read_text(encoding="utf-8"))["feature"]["cases"]
+        commands = [["read", "--input", RESOURCES / "lines.dfq"], ["read", "--input", RESOURCES / "fields.dfq"],
+                    ["read", "--input", RESOURCES / "split.dfd", "--values", RESOURCES / "split.dfx"],
+                    ["inspect", "--input", RESOURCES / "fields.dfq"], ["capabilities"]]
+        self.assertEqual(len(cases), len(commands))
+        for case, command in zip(cases, commands):
+            self.assertEqual(self.run_cli(*command), case["value"])
+            self.assertEqual(json.loads(case["stdout"]), case["value"])
 
-    def test_invalid_arguments(self):
-        cases = [
-            [], [""], ["unknown"], ["greet"], ["greet", "--name"],
-            ["greet", "--name", ""], ["greet", "World"],
-            ["greet", "--name=World"], ["greet", "--unknown", "World"],
-            ["greet", "--name", "World", "--name", "Again"],
-            ["greet", "--name", "World", "extra"],
-            ["--name", "World", "greet"], ["greet", "--version"],
-            ["--version", "extra"], ["--version", "--version"],
-            ["greet", "--name", "World", "--version"],
-            ["GREET", "--name", "World"], ["greet", "--Name", "World"],
-        ]
-        for arguments in cases:
-            with self.subTest(arguments=arguments):
-                self.assert_result(arguments, 2, b"", ERROR)
+    def test_round_trips_every_layout_and_encoding(self):
+        original = self.run_cli("read", "--input", RESOURCES / "lines.dfq")["document"]
+        for layout in ("fields", "lines"):
+            for encoding in ("auto", "windows-1252", "utf-8", "utf-16le", "utf-16be"):
+                with self.subTest(layout=layout, encoding=encoding):
+                    folder = self.folder()
+                    source = self.document(folder, original)
+                    self.run_cli("write", "--document", source, "--output", folder / "a.dfq",
+                                 "--layout", layout, "--encoding", encoding)
+                    self.run_cli("write", "--document", source, "--output", folder / "b.dfd", "--values",
+                                 folder / "b.dfx", "--layout", layout, "--encoding", encoding)
+                    self.assertEqual(self.run_cli("read", "--input", folder / "a.dfq")["document"], original)
+                    self.assertEqual(self.run_cli("read", "--input", folder / "b.dfd", "--values",
+                                                  folder / "b.dfx")["document"], original)
+                    self.assertEqual(sorted(p.name for p in folder.iterdir()),
+                                     ["a.dfq", "b.dfd", "b.dfx", "document.json"])
 
-    @unittest.skipUnless(os.name == "posix", "raw byte arguments require POSIX")
-    def test_malformed_utf8(self):
-        malformed = [
-            b"\x80", b"\xff", b"\xc0\xaf", b"\xc1\xbf", b"\xc2",
-            b"\xe2\x82", b"\xe2(\xa1", b"\xe0\x80\x80", b"\xed\xa0\x80",
-            b"\xf0\x80\x80\x80", b"\xf4\x90\x80\x80", b"\xf5\x80\x80\x80",
-            b"\xf8\x88\x80\x80\x80", b"valid\xfe",
-        ]
-        for value in malformed:
-            for arguments in (
-                [b"greet", b"--name", value],
-                [value, b"--name", b"World"],
-                [b"greet", value, b"World"],
-                [b"--version", value],
-            ):
-                with self.subTest(arguments=arguments):
-                    self.assert_result(arguments, 2, b"", ERROR)
+    def test_dates_and_empty_positions(self):
+        # What 4D hands over after CONVERT TO TEXT.
+        source = self.folder() / "input"
+        source.write_bytes(encode(FIXTURES["shift_jis.dfq"], "utf-8"))
+        read = ["read", "--input", source, "--encoding", "utf-8"]
+        result = self.run_cli(*read)
+        self.assertEqual([d["code"] for d in result["diagnostics"]], ["empty_position"])
+        self.assertEqual(result["document"]["characteristics"][0]["fields"]["K2002"], "表面の直径")
+        rows = result["document"]["characteristics"][0]["measurements"]
+        self.assertEqual([(r["dateTime"], r["K0006"]) for r in rows], [("2026-03-04T14:12:35", "B1")] * 2)
+        rows = self.run_cli(*read, "--date-order", "dmy", "--empty-position", "clear")
+        rows = rows["document"]["characteristics"][0]["measurements"]
+        self.assertEqual(rows[0]["dateTime"], "2026-04-03T14:12:35")
+        self.assertFalse({"K0004", "dateTime", "K0006"} & set(rows[1]))
+        self.run_cli(*read, "--date-order", "ydm", status=2)
+        self.run_cli(*read, "--empty-position", "x", status=2)
 
+    def test_write_date_order(self):
+        document = self.run_cli("read", "--input", RESOURCES / "lines.dfq")["document"]
+        for order, expected in (("auto", b"12.03.2026/14:12:35"), ("mdy", b"03/12/2026/14:12:35"),
+                                ("ymd", b"2026-03-12/14:12:35")):
+            folder = self.folder()
+            self.run_cli("write", "--document", self.document(folder, document), "--output", folder / "a.dfq",
+                         "--date-order", order)
+            self.assertIn(b"K0004/1 " + expected + b"\r\n", (folder / "a.dfq").read_bytes())
+            again = self.run_cli("read", "--input", folder / "a.dfq")["document"]
+            for a, b in zip(document["characteristics"][0]["measurements"], again["characteristics"][0]["measurements"]):
+                self.assertEqual(a["dateTime"], b["dateTime"])
 
-class GoCLI(ContractTests, unittest.TestCase):
-    language = "go"
-    tools = ("go",)
+    def test_place(self):
+        folder = self.folder()
+        (folder / "a").write_bytes(b"\x83\x5c")
+        (folder / "b").write_bytes(b"values")
+        place = ["place", "--source", folder / "a", "--output", folder / "x.dfd",
+                 "--values-source", folder / "b", "--values", folder / "x.dfx"]
+        self.assertEqual(self.run_cli(*place)["bytes"], 8)
+        self.assertEqual((folder / "x.dfd").read_bytes(), b"\x83\x5c")
+        self.assertEqual((folder / "x.dfx").read_bytes(), b"values")
+        self.assertEqual(self.run_cli(*place, status=3)["error"]["code"], "output_exists")
+        self.run_cli(*place, "--overwrite")
+        self.run_cli(*place[:5], status=2)
 
+    def test_output_is_protected(self):
+        folder = self.folder()
+        source = self.document(folder, self.run_cli("read", "--input", RESOURCES / "lines.dfq")["document"])
+        output = folder / "out.dfq"
+        output.write_bytes(b"keep")
+        write = ["write", "--document", source, "--output", output]
+        self.assertEqual(self.run_cli(*write, status=3)["error"]["code"], "output_exists")
+        self.assertEqual(output.read_bytes(), b"keep")
+        self.run_cli(*write, "--overwrite")
+        self.assertIn(b"K0100 2\r\n", output.read_bytes())
+        # An existing .dfx must stop the pair before the .dfd appears.
+        (folder / "p.dfx").write_bytes(b"keep")
+        self.run_cli("write", "--document", source, "--output", folder / "p.dfd", "--values", folder / "p.dfx", status=3)
+        self.assertFalse((folder / "p.dfd").exists())
 
-class RustCLI(ContractTests, unittest.TestCase):
-    language = "rust"
-    tools = ("cargo", "rustc")
-
-
-class CppCLI(ContractTests, unittest.TestCase):
-    language = "cpp"
-    tools = ("cmake",)
+    def test_failures_name_the_cause(self):
+        error = self.run_cli("read", "--input", RESOURCES / "malformed.dfq", status=4)["error"]
+        self.assertEqual((error["code"], error["line"], error["source"]), ("malformed", 14, "input"))
+        self.assertEqual(self.run_cli("read", "--input", self.scratch / "none.dfq", status=3)["error"]["code"], "io")
+        self.assertEqual(self.run_cli("read", "--input", RESOURCES / "lines.dfq", "--max-input-bytes", "10",
+                                      status=6)["error"]["code"], "resource_limit")
+        folder = self.folder()
+        source = self.document(folder, {"parts": [{"fields": {"K1001": "P", "K1002": "軸受"}}], "characteristics": [
+            {"fields": {"K2001": "1", "K2002": "直径"}, "measurements": []}]})
+        self.assertEqual(self.run_cli("write", "--document", source, "--output", folder / "x.dfq", "--encoding",
+                                      "windows-1252", status=7)["error"]["code"], "encoding")
+        self.assertFalse((folder / "x.dfq").exists())
+        for arguments in (["--output", folder / "x.txt"], ["--output", folder / "x.dfd"],
+                          ["--output", folder / "x.dfd", "--values", folder / "y.dfx"],
+                          ["--output", folder / "x.dfq", "--overwrite", "--overwrite"]):
+            self.run_cli("write", "--document", source, *arguments, status=2)
 
 
 if __name__ == "__main__":

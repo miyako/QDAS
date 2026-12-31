@@ -3,82 +3,911 @@
   "feature": {
     "casesPath": "/cases",
     "cases": [
-      {"stdout": "{\"protocol\":1,\"message\":\"Hello, world!\"}\n", "stderr": "", "exitCode": 0, "value": {"protocol": 1, "message": "Hello, world!"}},
-      {"stdout": "{\"protocol\":1,\"message\":\"Hello, path with spaces!\"}\n", "stderr": "", "exitCode": 0, "value": {"protocol": 1, "message": "Hello, path with spaces!"}},
-      {"stdout": "{\"protocol\":1,\"message\":\"Hello, quote \\\" and \\\\ slash!\"}\n", "stderr": "", "exitCode": 0, "value": {"protocol": 1, "message": "Hello, quote \" and \\ slash!"}},
-      {"stdout": "{\"protocol\":1,\"message\":\"Hello, line\\nbreak!\"}\n", "stderr": "", "exitCode": 0, "value": {"protocol": 1, "message": "Hello, line\nbreak!"}},
-      {"stdout": "{\"protocol\":1,\"message\":\"Hello, 日本語!\"}\n", "stderr": "", "exitCode": 0, "value": {"protocol": 1, "message": "Hello, 日本語!"}},
-      {"stdout": "{\"protocol\":1,\"message\":\"Hello, $() ; & % !!\"}\n", "stderr": "", "exitCode": 0, "value": {"protocol": 1, "message": "Hello, $() ; & % !!"}}
+      {
+        "stdout": "{\"protocol\":1,\"document\":{\"header\":{\"K0100\":\"2\"},\"parts\":[{\"index\":1,\"fields\":{\"K1001\":\"4711\",\"K1002\":\"Wellenlager Größe Ø 20\"}}],\"characteristics\":[{\"index\":1,\"part\":1,\"fields\":{\"K2001\":\"1\",\"K2002\":\"Diameter\",\"K2101\":\"20.05\",\"K2110\":\"19.95\",\"K2111\":\"20.15\",\"K2142\":\"mm\"},\"measurementCount\":3,\"measurements\":[{\"K0001\":20.01,\"K0002\":0,\"K0004\":\"12.03.2026/14:12:35\",\"K0006\":\"B1\",\"K0008\":7,\"dateTime\":\"2026-03-12T14:12:35\"},{\"K0001\":20.07,\"K0002\":0,\"K0004\":\"12.03.2026/14:21:59\",\"K0005\":\"3\",\"K0006\":\"B1\",\"K0008\":7,\"dateTime\":\"2026-03-12T14:21:59\"},{\"K0001\":0,\"K0002\":255,\"K0004\":\"12.03.2026/14:30:00\",\"K0008\":7,\"dateTime\":\"2026-03-12T14:30:00\"}]},{\"index\":2,\"part\":1,\"fields\":{\"K2001\":\"2\",\"K2002\":\"Visual check\",\"K2004\":\"1\"},\"measurementCount\":3,\"measurements\":[{\"K0002\":0,\"K0020\":25000,\"K0021\":2},{\"K0002\":0,\"K0020\":25000,\"K0021\":0},{\"K0002\":0,\"K0020\":25000,\"K0021\":1}]}],\"records\":[{\"key\":\"K5111/1\",\"value\":\"1\"}]},\"encoding\":\"windows-1252\",\"diagnostics\":[]}\n",
+        "stderr": "",
+        "exitCode": 0,
+        "value": {
+          "protocol": 1,
+          "document": {
+            "header": {
+              "K0100": "2"
+            },
+            "parts": [
+              {
+                "index": 1,
+                "fields": {
+                  "K1001": "4711",
+                  "K1002": "Wellenlager Größe Ø 20"
+                }
+              }
+            ],
+            "characteristics": [
+              {
+                "index": 1,
+                "part": 1,
+                "fields": {
+                  "K2001": "1",
+                  "K2002": "Diameter",
+                  "K2101": "20.05",
+                  "K2110": "19.95",
+                  "K2111": "20.15",
+                  "K2142": "mm"
+                },
+                "measurementCount": 3,
+                "measurements": [
+                  {
+                    "K0001": 20.01,
+                    "K0002": 0,
+                    "K0004": "12.03.2026/14:12:35",
+                    "K0006": "B1",
+                    "K0008": 7,
+                    "dateTime": "2026-03-12T14:12:35"
+                  },
+                  {
+                    "K0001": 20.07,
+                    "K0002": 0,
+                    "K0004": "12.03.2026/14:21:59",
+                    "K0005": "3",
+                    "K0006": "B1",
+                    "K0008": 7,
+                    "dateTime": "2026-03-12T14:21:59"
+                  },
+                  {
+                    "K0001": 0,
+                    "K0002": 255,
+                    "K0004": "12.03.2026/14:30:00",
+                    "K0008": 7,
+                    "dateTime": "2026-03-12T14:30:00"
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "part": 1,
+                "fields": {
+                  "K2001": "2",
+                  "K2002": "Visual check",
+                  "K2004": "1"
+                },
+                "measurementCount": 3,
+                "measurements": [
+                  {
+                    "K0002": 0,
+                    "K0020": 25000,
+                    "K0021": 2
+                  },
+                  {
+                    "K0002": 0,
+                    "K0020": 25000,
+                    "K0021": 0
+                  },
+                  {
+                    "K0002": 0,
+                    "K0020": 25000,
+                    "K0021": 1
+                  }
+                ]
+              }
+            ],
+            "records": [
+              {
+                "key": "K5111/1",
+                "value": "1"
+              }
+            ]
+          },
+          "encoding": "windows-1252",
+          "diagnostics": []
+        }
+      },
+      {
+        "stdout": "{\"protocol\":1,\"document\":{\"header\":{\"K0100\":\"2\"},\"parts\":[{\"index\":1,\"fields\":{\"K1001\":\"4711\",\"K1002\":\"Wellenlager Größe Ø 20\"}}],\"characteristics\":[{\"index\":1,\"part\":1,\"fields\":{\"K2001\":\"1\",\"K2002\":\"Diameter\",\"K2101\":\"20.05\",\"K2110\":\"19.95\",\"K2111\":\"20.15\",\"K2142\":\"mm\"},\"measurementCount\":2,\"measurements\":[{\"K0001\":20.01,\"K0002\":0,\"K0004\":\"12.03.2026/14:12:35\",\"K0006\":\"B1\",\"dateTime\":\"2026-03-12T14:12:35\"},{\"K0001\":20.07,\"K0002\":0,\"K0009\":\"re-measured\"}]},{\"index\":2,\"part\":1,\"fields\":{\"K2001\":\"2\",\"K2002\":\"Visual check\",\"K2004\":\"1\"},\"measurementCount\":1,\"measurements\":[{\"K0002\":0,\"K0004\":\"12.03.2026/14:12:35\",\"K0020\":25000,\"K0021\":2,\"dateTime\":\"2026-03-12T14:12:35\"}]}],\"records\":[{\"key\":\"K5111/1\",\"value\":\"1\"}]},\"encoding\":\"windows-1252\",\"diagnostics\":[]}\n",
+        "stderr": "",
+        "exitCode": 0,
+        "value": {
+          "protocol": 1,
+          "document": {
+            "header": {
+              "K0100": "2"
+            },
+            "parts": [
+              {
+                "index": 1,
+                "fields": {
+                  "K1001": "4711",
+                  "K1002": "Wellenlager Größe Ø 20"
+                }
+              }
+            ],
+            "characteristics": [
+              {
+                "index": 1,
+                "part": 1,
+                "fields": {
+                  "K2001": "1",
+                  "K2002": "Diameter",
+                  "K2101": "20.05",
+                  "K2110": "19.95",
+                  "K2111": "20.15",
+                  "K2142": "mm"
+                },
+                "measurementCount": 2,
+                "measurements": [
+                  {
+                    "K0001": 20.01,
+                    "K0002": 0,
+                    "K0004": "12.03.2026/14:12:35",
+                    "K0006": "B1",
+                    "dateTime": "2026-03-12T14:12:35"
+                  },
+                  {
+                    "K0001": 20.07,
+                    "K0002": 0,
+                    "K0009": "re-measured"
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "part": 1,
+                "fields": {
+                  "K2001": "2",
+                  "K2002": "Visual check",
+                  "K2004": "1"
+                },
+                "measurementCount": 1,
+                "measurements": [
+                  {
+                    "K0002": 0,
+                    "K0004": "12.03.2026/14:12:35",
+                    "K0020": 25000,
+                    "K0021": 2,
+                    "dateTime": "2026-03-12T14:12:35"
+                  }
+                ]
+              }
+            ],
+            "records": [
+              {
+                "key": "K5111/1",
+                "value": "1"
+              }
+            ]
+          },
+          "encoding": "windows-1252",
+          "diagnostics": []
+        }
+      },
+      {
+        "stdout": "{\"protocol\":1,\"document\":{\"header\":{\"K0100\":\"2\"},\"parts\":[{\"index\":1,\"fields\":{\"K1001\":\"4711\",\"K1002\":\"Wellenlager Größe Ø 20\"}}],\"characteristics\":[{\"index\":1,\"part\":1,\"fields\":{\"K2001\":\"1\",\"K2002\":\"Diameter\",\"K2101\":\"20.05\",\"K2110\":\"19.95\",\"K2111\":\"20.15\",\"K2142\":\"mm\"},\"measurementCount\":3,\"measurements\":[{\"K0001\":20.01,\"K0002\":0,\"K0004\":\"12.03.2026/14:12:35\",\"K0006\":\"B1\",\"K0008\":7,\"dateTime\":\"2026-03-12T14:12:35\"},{\"K0001\":20.07,\"K0002\":0,\"K0004\":\"12.03.2026/14:21:59\",\"K0005\":\"3\",\"K0006\":\"B1\",\"K0008\":7,\"dateTime\":\"2026-03-12T14:21:59\"},{\"K0001\":0,\"K0002\":255,\"K0004\":\"12.03.2026/14:30:00\",\"K0008\":7,\"dateTime\":\"2026-03-12T14:30:00\"}]},{\"index\":2,\"part\":1,\"fields\":{\"K2001\":\"2\",\"K2002\":\"Visual check\",\"K2004\":\"1\"},\"measurementCount\":3,\"measurements\":[{\"K0002\":0,\"K0020\":25000,\"K0021\":2},{\"K0002\":0,\"K0020\":25000,\"K0021\":0},{\"K0002\":0,\"K0020\":25000,\"K0021\":1}]}],\"records\":[{\"key\":\"K5111/1\",\"value\":\"1\"}]},\"encoding\":\"windows-1252\",\"diagnostics\":[]}\n",
+        "stderr": "",
+        "exitCode": 0,
+        "value": {
+          "protocol": 1,
+          "document": {
+            "header": {
+              "K0100": "2"
+            },
+            "parts": [
+              {
+                "index": 1,
+                "fields": {
+                  "K1001": "4711",
+                  "K1002": "Wellenlager Größe Ø 20"
+                }
+              }
+            ],
+            "characteristics": [
+              {
+                "index": 1,
+                "part": 1,
+                "fields": {
+                  "K2001": "1",
+                  "K2002": "Diameter",
+                  "K2101": "20.05",
+                  "K2110": "19.95",
+                  "K2111": "20.15",
+                  "K2142": "mm"
+                },
+                "measurementCount": 3,
+                "measurements": [
+                  {
+                    "K0001": 20.01,
+                    "K0002": 0,
+                    "K0004": "12.03.2026/14:12:35",
+                    "K0006": "B1",
+                    "K0008": 7,
+                    "dateTime": "2026-03-12T14:12:35"
+                  },
+                  {
+                    "K0001": 20.07,
+                    "K0002": 0,
+                    "K0004": "12.03.2026/14:21:59",
+                    "K0005": "3",
+                    "K0006": "B1",
+                    "K0008": 7,
+                    "dateTime": "2026-03-12T14:21:59"
+                  },
+                  {
+                    "K0001": 0,
+                    "K0002": 255,
+                    "K0004": "12.03.2026/14:30:00",
+                    "K0008": 7,
+                    "dateTime": "2026-03-12T14:30:00"
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "part": 1,
+                "fields": {
+                  "K2001": "2",
+                  "K2002": "Visual check",
+                  "K2004": "1"
+                },
+                "measurementCount": 3,
+                "measurements": [
+                  {
+                    "K0002": 0,
+                    "K0020": 25000,
+                    "K0021": 2
+                  },
+                  {
+                    "K0002": 0,
+                    "K0020": 25000,
+                    "K0021": 0
+                  },
+                  {
+                    "K0002": 0,
+                    "K0020": 25000,
+                    "K0021": 1
+                  }
+                ]
+              }
+            ],
+            "records": [
+              {
+                "key": "K5111/1",
+                "value": "1"
+              }
+            ]
+          },
+          "encoding": "windows-1252",
+          "diagnostics": []
+        }
+      },
+      {
+        "stdout": "{\"protocol\":1,\"document\":{\"header\":{\"K0100\":\"2\"},\"parts\":[{\"index\":1,\"fields\":{\"K1001\":\"4711\",\"K1002\":\"Wellenlager Größe Ø 20\"}}],\"characteristics\":[{\"index\":1,\"part\":1,\"fields\":{\"K2001\":\"1\",\"K2002\":\"Diameter\",\"K2101\":\"20.05\",\"K2110\":\"19.95\",\"K2111\":\"20.15\",\"K2142\":\"mm\"},\"measurementCount\":2,\"measurements\":[]},{\"index\":2,\"part\":1,\"fields\":{\"K2001\":\"2\",\"K2002\":\"Visual check\",\"K2004\":\"1\"},\"measurementCount\":1,\"measurements\":[]}],\"records\":[{\"key\":\"K5111/1\",\"value\":\"1\"}]},\"encoding\":\"windows-1252\",\"diagnostics\":[]}\n",
+        "stderr": "",
+        "exitCode": 0,
+        "value": {
+          "protocol": 1,
+          "document": {
+            "header": {
+              "K0100": "2"
+            },
+            "parts": [
+              {
+                "index": 1,
+                "fields": {
+                  "K1001": "4711",
+                  "K1002": "Wellenlager Größe Ø 20"
+                }
+              }
+            ],
+            "characteristics": [
+              {
+                "index": 1,
+                "part": 1,
+                "fields": {
+                  "K2001": "1",
+                  "K2002": "Diameter",
+                  "K2101": "20.05",
+                  "K2110": "19.95",
+                  "K2111": "20.15",
+                  "K2142": "mm"
+                },
+                "measurementCount": 2,
+                "measurements": []
+              },
+              {
+                "index": 2,
+                "part": 1,
+                "fields": {
+                  "K2001": "2",
+                  "K2002": "Visual check",
+                  "K2004": "1"
+                },
+                "measurementCount": 1,
+                "measurements": []
+              }
+            ],
+            "records": [
+              {
+                "key": "K5111/1",
+                "value": "1"
+              }
+            ]
+          },
+          "encoding": "windows-1252",
+          "diagnostics": []
+        }
+      },
+      {
+        "stdout": "{\"dateOrders\":[\"auto\",\"dmy\",\"mdy\",\"ymd\"],\"emptyPositions\":[\"carry\",\"clear\"],\"encodings\":[\"auto\",\"windows-1252\",\"utf-8\",\"utf-16le\",\"utf-16be\"],\"layouts\":[\"fields\",\"lines\"],\"lineOrder\":[\"K0002\",\"K0004\",\"K0005\",\"K0006\",\"K0007\",\"K0008\",\"K0010\",\"K0011\",\"K0012\"],\"protocol\":1,\"valueFields\":[\"K0001\",\"K0002\",\"K0004\",\"K0005\",\"K0006\",\"K0007\",\"K0008\",\"K0009\",\"K0010\",\"K0011\",\"K0012\",\"K0014\",\"K0015\",\"K0016\",\"K0017\",\"K0020\",\"K0021\",\"K0053\",\"K0054\",\"K0055\",\"K0056\",\"K0057\",\"K0058\",\"K0059\",\"K0060\",\"K0061\",\"K0062\",\"K0063\",\"K0080\",\"K0081\",\"K0097\"]}\n",
+        "stderr": "",
+        "exitCode": 0,
+        "value": {
+          "dateOrders": [
+            "auto",
+            "dmy",
+            "mdy",
+            "ymd"
+          ],
+          "emptyPositions": [
+            "carry",
+            "clear"
+          ],
+          "encodings": [
+            "auto",
+            "windows-1252",
+            "utf-8",
+            "utf-16le",
+            "utf-16be"
+          ],
+          "layouts": [
+            "fields",
+            "lines"
+          ],
+          "lineOrder": [
+            "K0002",
+            "K0004",
+            "K0005",
+            "K0006",
+            "K0007",
+            "K0008",
+            "K0010",
+            "K0011",
+            "K0012"
+          ],
+          "protocol": 1,
+          "valueFields": [
+            "K0001",
+            "K0002",
+            "K0004",
+            "K0005",
+            "K0006",
+            "K0007",
+            "K0008",
+            "K0009",
+            "K0010",
+            "K0011",
+            "K0012",
+            "K0014",
+            "K0015",
+            "K0016",
+            "K0017",
+            "K0020",
+            "K0021",
+            "K0053",
+            "K0054",
+            "K0055",
+            "K0056",
+            "K0057",
+            "K0058",
+            "K0059",
+            "K0060",
+            "K0061",
+            "K0062",
+            "K0063",
+            "K0080",
+            "K0081",
+            "K0097"
+          ]
+        }
+      }
     ],
     "assertions": [
-      {"path": "/invalid/ok", "equals": false},
-      {"path": "/invalid/exitCode", "equals": 2},
-      {"path": "/invalid/stdout", "equals": ""},
-      {"path": "/invalid/stderr", "equals": "{\"protocol\":1,\"error\":{\"code\":\"invalid_arguments\",\"message\":\"expected greet --name <non-empty UTF-8 name> or --version\"}}\n"},
-      {"path": "/invalid/error/code", "equals": "cli_error"},
-      {"path": "/version/ok", "equals": true},
-      {"path": "/version/stdout", "equals": "{\"protocol\":1,\"version\":\"0.1.0\"}\n"},
-      {"path": "/version/stderr", "equals": ""},
-      {"path": "/version/exitCode", "equals": 0},
-      {"path": "/version/value", "equals": {"protocol": 1, "version": "0.1.0"}},
-      {"path": "/protocol/ok", "equals": false},
-      {"path": "/protocol/stdout", "equals": "not json"},
-      {"path": "/protocol/stderr", "equals": ""},
-      {"path": "/protocol/exitCode", "equals": 0},
-      {"path": "/protocol/error/code", "equals": "invalid_protocol"},
-      {"path": "/protocolTypes", "length": 2, "each": [
-        {"path": "/ok", "equals": false},
-        {"path": "/stderr", "equals": ""},
-        {"path": "/exitCode", "equals": 0},
-        {"path": "/error/code", "equals": "invalid_protocol"},
-        {"path": "/error/message", "equals": "Unsupported CLI protocol version"},
-        {"path": "/value", "absent": true}
-      ]},
-      {"path": "/protocolTypes/0/stdout", "equals": "{\"protocol\":true,\"message\":\"invalid\"}"},
-      {"path": "/protocolTypes/1/stdout", "equals": "{\"protocol\":false,\"message\":\"invalid\"}"},
-      {"path": "/protocolNull/ok", "equals": false},
-      {"path": "/protocolNull/stdout", "equals": "{\"protocol\":null,\"message\":\"invalid\"}"},
-      {"path": "/protocolNull/stderr", "equals": ""},
-      {"path": "/protocolNull/exitCode", "equals": 0},
-      {"path": "/protocolNull/error/code", "equals": "invalid_protocol"},
-      {"path": "/protocolNull/error/message", "equals": "Unsupported CLI protocol version"},
-      {"path": "/protocolNull/value", "absent": true},
-      {"path": "/protocolScalars", "length": 5, "each": [
-        {"path": "/ok", "equals": false},
-        {"path": "/stderr", "equals": ""},
-        {"path": "/exitCode", "equals": 0},
-        {"path": "/error/code", "equals": "invalid_protocol"},
-        {"path": "/error/message", "equals": "CLI response must be a JSON object"},
-        {"path": "/value", "absent": true}
-      ]},
-      {"path": "/protocolScalars/0/stdout", "equals": "true"},
-      {"path": "/protocolScalars/1/stdout", "equals": "false"},
-      {"path": "/protocolScalars/2/stdout", "equals": "null"},
-      {"path": "/protocolScalars/3/stdout", "equals": "1"},
-      {"path": "/protocolScalars/4/stdout", "equals": "[]"}
+      {
+        "path": "/roundTrips",
+        "length": 3,
+        "each": [
+          {
+            "path": "",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "path": "/shiftJIS",
+        "length": 2,
+        "each": [
+          {
+            "path": "/ok",
+            "equals": true
+          },
+          {
+            "path": "/value/document/characteristics/0/fields/K2002",
+            "equals": "表面の直径"
+          },
+          {
+            "path": "/value/document/characteristics/0/measurements",
+            "equals": [
+              {
+                "K0001": 20.01,
+                "K0002": 0,
+                "K0004": "03/04/2026/14:12:35",
+                "K0006": "B1",
+                "K0008": 7,
+                "dateTime": "2026-04-03T14:12:35"
+              },
+              {
+                "K0001": 20.07,
+                "K0002": 0,
+                "K0008": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "/shiftJIS/0/value/encoding",
+        "equals": "Shift_JIS"
+      },
+      {
+        "path": "/shiftJISWrite/value/encoding",
+        "equals": "Shift_JIS"
+      },
+      {
+        "path": "/shiftJISAgain/value/document/characteristics/0/fields/K2002",
+        "equals": "表面の直径"
+      },
+      {
+        "path": "/shiftJISAgain/value/document/parts/0/fields/K1002",
+        "equals": "軸受 ソケット"
+      },
+      {
+        "path": "/shiftJISAgain/value/document/characteristics/0/measurements",
+        "equals": [
+          {
+            "K0001": 20.01,
+            "K0002": 0,
+            "K0004": "2026-04-03/14:12:35",
+            "K0006": "B1",
+            "K0008": 7,
+            "dateTime": "2026-04-03T14:12:35"
+          },
+          {
+            "K0001": 20.07,
+            "K0002": 0,
+            "K0008": 8
+          }
+        ]
+      },
+      {
+        "path": "/shiftJISNoClobber/error/code",
+        "equals": "output_exists"
+      },
+      {
+        "path": "/shiftJISPairRead/value/document/characteristics/0/fields/K2002",
+        "equals": "表面の直径"
+      },
+      {
+        "path": "/unmappable/failureKind",
+        "equals": "conversion"
+      },
+      {
+        "path": "/unmappable/error/code",
+        "equals": "encoding"
+      },
+      {
+        "path": "/neverConverted",
+        "equals": true
+      },
+      {
+        "path": "/badEncodings",
+        "length": 3,
+        "each": [
+          {
+            "path": "/ok",
+            "equals": false
+          },
+          {
+            "path": "/error/code",
+            "equals": "invalid_argument"
+          },
+          {
+            "path": "/exitCode",
+            "absent": true
+          }
+        ]
+      },
+      {
+        "path": "/built/ok",
+        "equals": true
+      },
+      {
+        "path": "/built/value/encoding",
+        "equals": "utf-8"
+      },
+      {
+        "path": "/built/value/measurements",
+        "equals": 2
+      },
+      {
+        "path": "/builtRead/value/encoding",
+        "equals": "utf-8"
+      },
+      {
+        "path": "/builtRead/value/document/characteristics/0/fields/K2002",
+        "equals": "直径"
+      },
+      {
+        "path": "/builtRead/value/document/characteristics/0/fields/K2101",
+        "equals": "20.05"
+      },
+      {
+        "path": "/builtRead/value/document/characteristics/0/measurements",
+        "equals": [
+          {
+            "K0001": 20.01,
+            "K0002": 0,
+            "K0004": "12.03.2026/14:12:35",
+            "K0008": 7,
+            "dateTime": "2026-03-12T14:12:35"
+          },
+          {
+            "K0001": 0,
+            "K0002": 255
+          }
+        ]
+      },
+      {
+        "path": "/noClobber/error/code",
+        "equals": "output_exists"
+      },
+      {
+        "path": "/noClobber/exitCode",
+        "equals": 3
+      },
+      {
+        "path": "/overwrite/ok",
+        "equals": true
+      },
+      {
+        "path": "/invalidDocument/error/code",
+        "equals": "invalid_document"
+      },
+      {
+        "path": "/invalidDocument/error/path",
+        "equals": "characteristics[0].measurements[0].K0001"
+      },
+      {
+        "path": "/invalidDocument/failureKind",
+        "equals": "converter"
+      },
+      {
+        "path": "/neverWritten",
+        "equals": true
+      },
+      {
+        "path": "/malformed/error/code",
+        "equals": "malformed"
+      },
+      {
+        "path": "/malformed/error/line",
+        "equals": 14
+      },
+      {
+        "path": "/malformed/exitCode",
+        "equals": 4
+      },
+      {
+        "path": "/badOption/error/code",
+        "equals": "invalid_argument"
+      },
+      {
+        "path": "/badOption/exitCode",
+        "absent": true
+      },
+      {
+        "path": "/missingInput/error/code",
+        "equals": "invalid_argument"
+      },
+      {
+        "path": "/missingInput/exitCode",
+        "absent": true
+      },
+      {
+        "path": "/missingDocument/error/code",
+        "equals": "invalid_argument"
+      },
+      {
+        "path": "/missingDocument/exitCode",
+        "absent": true
+      },
+      {
+        "path": "/version/ok",
+        "equals": true
+      },
+      {
+        "path": "/version/stdout",
+        "equals": "{\"protocol\":1,\"version\":\"0.1.0\"}\n"
+      },
+      {
+        "path": "/version/stderr",
+        "equals": ""
+      },
+      {
+        "path": "/version/exitCode",
+        "equals": 0
+      },
+      {
+        "path": "/version/value",
+        "equals": {
+          "protocol": 1,
+          "version": "0.1.0"
+        }
+      },
+      {
+        "path": "/protocol/ok",
+        "equals": false
+      },
+      {
+        "path": "/protocol/stdout",
+        "equals": "not json"
+      },
+      {
+        "path": "/protocol/stderr",
+        "equals": ""
+      },
+      {
+        "path": "/protocol/exitCode",
+        "equals": 0
+      },
+      {
+        "path": "/protocol/error/code",
+        "equals": "invalid_protocol"
+      },
+      {
+        "path": "/protocolTypes",
+        "length": 2,
+        "each": [
+          {
+            "path": "/ok",
+            "equals": false
+          },
+          {
+            "path": "/stderr",
+            "equals": ""
+          },
+          {
+            "path": "/exitCode",
+            "equals": 0
+          },
+          {
+            "path": "/error/code",
+            "equals": "invalid_protocol"
+          },
+          {
+            "path": "/error/message",
+            "equals": "Unsupported CLI protocol version"
+          },
+          {
+            "path": "/value",
+            "absent": true
+          }
+        ]
+      },
+      {
+        "path": "/protocolTypes/0/stdout",
+        "equals": "{\"protocol\":true,\"version\":\"invalid\"}"
+      },
+      {
+        "path": "/protocolTypes/1/stdout",
+        "equals": "{\"protocol\":false,\"version\":\"invalid\"}"
+      },
+      {
+        "path": "/protocolNull/ok",
+        "equals": false
+      },
+      {
+        "path": "/protocolNull/stdout",
+        "equals": "{\"protocol\":null,\"version\":\"invalid\"}"
+      },
+      {
+        "path": "/protocolNull/stderr",
+        "equals": ""
+      },
+      {
+        "path": "/protocolNull/exitCode",
+        "equals": 0
+      },
+      {
+        "path": "/protocolNull/error/code",
+        "equals": "invalid_protocol"
+      },
+      {
+        "path": "/protocolNull/error/message",
+        "equals": "Unsupported CLI protocol version"
+      },
+      {
+        "path": "/protocolNull/value",
+        "absent": true
+      },
+      {
+        "path": "/protocolScalars",
+        "length": 5,
+        "each": [
+          {
+            "path": "/ok",
+            "equals": false
+          },
+          {
+            "path": "/stderr",
+            "equals": ""
+          },
+          {
+            "path": "/exitCode",
+            "equals": 0
+          },
+          {
+            "path": "/error/code",
+            "equals": "invalid_protocol"
+          },
+          {
+            "path": "/error/message",
+            "equals": "CLI response must be a JSON object"
+          },
+          {
+            "path": "/value",
+            "absent": true
+          }
+        ]
+      },
+      {
+        "path": "/protocolScalars/0/stdout",
+        "equals": "true"
+      },
+      {
+        "path": "/protocolScalars/1/stdout",
+        "equals": "false"
+      },
+      {
+        "path": "/protocolScalars/2/stdout",
+        "equals": "null"
+      },
+      {
+        "path": "/protocolScalars/3/stdout",
+        "equals": "1"
+      },
+      {
+        "path": "/protocolScalars/4/stdout",
+        "equals": "[]"
+      }
     ]
   },
   "execution": {
-    "successPaths": ["/fileArgument", "/folderArgument", "/renamedExecutable"],
+    "successPaths": [
+      "/fileArgument",
+      "/renamedExecutable",
+      "/built",
+      "/overwrite",
+      "/shiftJISWrite",
+      "/shiftJISPair",
+      "/systemDate"
+    ],
     "assertions": [
-      {"path": "/renamedExecutable", "equals": {"ok": true, "stdout": "{\"protocol\":1,\"version\":\"0.1.0\"}\n", "stderr": "", "exitCode": 0}},
-      {"path": "/missing/ok", "equals": false},
-      {"path": "/missing/error/code", "equals": "missing_executable"},
-      {"path": "/missing/exitCode", "absent": true},
-      {"path": "/unsupported/ok", "equals": false},
-      {"path": "/unsupported/error/code", "equals": "unsupported_architecture"},
-      {"path": "/unsupported/exitCode", "absent": true},
-      {"path": "/launch/ok", "equals": false},
-      {"path": "/launch/error/code", "equals": "launch_failed"},
-      {"path": "/launch/exitCode", "absent": true},
-      {"path": "/rejectedArguments", "length": 9, "each": [
-        {"path": "/result", "equals": {"ok": false, "error": {"code": "invalid_argument", "message": "Arguments must be Text, File or Folder"}}}
-      ]},
-      {"path": "/rejectedNul", "length": 3, "each": [
-        {"path": "", "equals": {"ok": false, "error": {"code": "invalid_argument", "message": "NUL is not permitted in process arguments"}}}
-      ]},
-      {"path": "/missingFile", "equals": {"ok": false, "error": {"code": "invalid_argument", "message": "Executable File and arguments Collection are required"}}},
-      {"path": "/missingArguments", "equals": {"ok": false, "error": {"code": "invalid_argument", "message": "Executable File and arguments Collection are required"}}}
+      {
+        "path": "/renamedExecutable",
+        "equals": {
+          "ok": true,
+          "stdout": "{\"protocol\":1,\"version\":\"0.1.0\"}\n",
+          "stderr": "",
+          "exitCode": 0
+        }
+      },
+      {
+        "path": "/folderArgument/ok",
+        "equals": false
+      },
+      {
+        "path": "/folderArgument/exitCode",
+        "equals": 2
+      },
+      {
+        "path": "/folderRoundTrip",
+        "equals": true
+      },
+      {
+        "path": "/missing/ok",
+        "equals": false
+      },
+      {
+        "path": "/missing/error/code",
+        "equals": "missing_executable"
+      },
+      {
+        "path": "/missing/exitCode",
+        "absent": true
+      },
+      {
+        "path": "/unsupported/ok",
+        "equals": false
+      },
+      {
+        "path": "/unsupported/error/code",
+        "equals": "unsupported_architecture"
+      },
+      {
+        "path": "/unsupported/exitCode",
+        "absent": true
+      },
+      {
+        "path": "/launch/ok",
+        "equals": false
+      },
+      {
+        "path": "/launch/error/code",
+        "equals": "launch_failed"
+      },
+      {
+        "path": "/launch/exitCode",
+        "absent": true
+      },
+      {
+        "path": "/rejectedArguments",
+        "length": 9,
+        "each": [
+          {
+            "path": "/result",
+            "equals": {
+              "ok": false,
+              "error": {
+                "code": "invalid_argument",
+                "message": "Arguments must be Text, File or Folder"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/rejectedNul",
+        "length": 3,
+        "each": [
+          {
+            "path": "",
+            "equals": {
+              "ok": false,
+              "error": {
+                "code": "invalid_argument",
+                "message": "NUL is not permitted in process arguments"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/missingFile",
+        "equals": {
+          "ok": false,
+          "error": {
+            "code": "invalid_argument",
+            "message": "Executable File and arguments Collection are required"
+          }
+        }
+      },
+      {
+        "path": "/missingArguments",
+        "equals": {
+          "ok": false,
+          "error": {
+            "code": "invalid_argument",
+            "message": "Executable File and arguments Collection are required"
+          }
+        }
+      }
     ]
   }
 }

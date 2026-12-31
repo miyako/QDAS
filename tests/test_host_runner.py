@@ -18,9 +18,9 @@ CONTRACT = json.loads((ROOT / "tests/host/contract.json").read_text(encoding="ut
 
 def valid_status(compiled=False):
     status = {"success": True, "finished": True, "compiled": compiled,
-              "cases": [{"ok": True, **copy.deepcopy(case)} for case in CONTRACT["feature"]["cases"]],
-              "fileArgument": {"ok": True, "stdout": "file round trip", "stderr": "", "exitCode": 0},
-              "folderArgument": {"ok": True, "stdout": "folder round trip", "stderr": "", "exitCode": 0}}
+              "cases": [{"ok": True, **copy.deepcopy(case)} for case in CONTRACT["feature"]["cases"]]}
+    for path in CONTRACT["execution"]["successPaths"]:
+        status[path.removeprefix("/")] = {"ok": True, "stdout": "fixture\n", "stderr": "", "exitCode": 0}
     def apply_assertions(value, assertions):
         for assertion in assertions:
             tokens = assertion["path"].split("/")[1:]
@@ -186,7 +186,7 @@ class ContractTests(unittest.TestCase):
         status = valid_status()
         status["fileArgument"]["stderr"] = "diagnostic, not a failure"
         runner.validate_status(status, CONTRACT, False)
-        status["folderArgument"]["error"] = {"code": "hidden_failure"}
+        status["overwrite"]["error"] = {"code": "hidden_failure"}
         with self.assertRaises(ValueError):
             runner.validate_status(status, CONTRACT, False)
 
