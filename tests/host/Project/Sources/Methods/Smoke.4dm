@@ -102,8 +102,9 @@ $report.shiftJISAgain:=$tool.read($output; New object("encoding"; "Shift_JIS"))
 $report.shiftJISNoClobber:=$tool.write($document; $output; New object("encoding"; "Shift_JIS"))
 $report.shiftJISPair:=$tool.write($document; $requestFile.parent.file("sjis.dfd"); New object("encoding"; "Shift_JIS"; "values"; $requestFile.parent.file("sjis.dfx")))
 $report.shiftJISPairRead:=$tool.read($requestFile.parent.file("sjis.dfd"); New object("encoding"; "Shift_JIS"; "values"; $requestFile.parent.file("sjis.dfx")))
-$document.characteristics[0].fields.K2002:="한국어"
-$report.unmappable:=$tool.write($document; $requestFile.parent.file("never.dfq"); New object("encoding"; "Shift_JIS"))
+$unmappableDocument:=OB Copy($document)
+$unmappableDocument.characteristics[0].fields.K2002:="한국어"
+$report.unmappable:=$tool.write($unmappableDocument; $requestFile.parent.file("never.dfq"); New object("encoding"; "Shift_JIS"))
 $report.neverConverted:=Not($requestFile.parent.file("never.dfq").exists)
 $report.badEncodings:=New collection
 For each ($invalid; New collection("no-such-charset"; "UTF-32"; True))

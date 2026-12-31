@@ -1,4 +1,4 @@
-# qdas
+# QDAS
 
 A 4D component that reads and writes **Q-DAS ASCII Transfer Format** files:
 `.dfq`, or a `.dfd` / `.dfx` pair. It follows
@@ -7,8 +7,9 @@ classes launch a bundled Go executable through `4D.SystemWorker` and exchange
 versioned JSON with it. It is not a 4D plug-in. Day/month/year order, character
 set (Shift_JIS included) and the meaning of empty positions are options.
 
-> **Status: sketch.** The CLI is implemented and tested. The 4D code has not
-> been compiled or run yet.
+> **Status: tested.** The Go CLI, source 4D host test and compiled component
+> host test pass locally on macOS ARM64; see `AGENTS.md` for the full evidence
+> matrix.
 
 ```4d
 var $qdas : cs.QDAS.Transfer
@@ -31,10 +32,10 @@ End if
 ```
 
 The document model, options, rules and error codes are in
-[Transfer](component/qdas/Documentation/Classes/Transfer.md). The generic process
+[Transfer](component/QDAS/Documentation/Classes/Transfer.md). The generic process
 layer is unchanged from the template:
-[_CLI](component/qdas/Documentation/Classes/_CLI.md),
-[_Process](component/qdas/Documentation/Classes/_Process.md).
+[_CLI](component/QDAS/Documentation/Classes/_CLI.md),
+[_Process](component/QDAS/Documentation/Classes/_Process.md).
 
 ## Layout
 
@@ -46,7 +47,7 @@ cli/                  Go, standard library only
   reader.go           K-fields, compact value lines, carry-over
   writer.go           validation, both layouts
   main.go             commands, limits, safe file output
-component/qdas/       4D component (namespace QDAS, class Transfer)
+component/QDAS/       4D component (namespace QDAS, class Transfer)
 tests/                CLI contract, synthetic fixtures, 4D host smoke test
 scripts/, tooling/    build, compile, package and release tooling from the template
 ```
@@ -69,7 +70,7 @@ stderr with a nonzero status.
 
 ```sh
 python3 -m unittest discover -s tests -p test_cli.py -v
-python3 scripts/accept_local.py --root . --repository OWNER/qdas \
+python3 scripts/accept_local.py --root . --repository miyako/QDAS \
   --tool4d /path/to/tool4d --cross
 ```
 
@@ -94,7 +95,7 @@ Add the GitHub dependency in the host's Dependency manager, or in
 {
   "version": 2100,
   "dependencies": {
-    "qdas": {"github": "OWNER/qdas", "tag": "0.1.0"}
+    "qdas": {"github": "miyako/QDAS", "tag": "0.1.0"}
   }
 }
 ```

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "initialized": true,
-  "repository": "qdas",
+  "repository": "QDAS",
   "namespace": "QDAS",
   "cli": "qdas-cli",
   "language": "go",
