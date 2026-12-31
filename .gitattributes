@@ -2,3 +2,4 @@
 *.png binary
 *.zip binary
 *.4DZ binary
+tests/host/Resources/* -text
