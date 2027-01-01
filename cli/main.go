@@ -16,7 +16,7 @@ import (
 
 const usage = "commands: read, inspect, write, place, capabilities, --version; see README.md"
 
-const version = "0.1.0"
+const version = "21.0.0"
 
 const defaultMaxInput = 64 << 20
 
