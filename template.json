@@ -6,6 +6,6 @@
   "cli": "qdas-cli",
   "language": "go",
   "feature": "Read and write Q-DAS ASCII Transfer Format files (DFQ, DFD+DFX)",
-  "version": "21.0.0",
+  "version": "21.0.1",
   "feature_class": "Transfer"
 }
