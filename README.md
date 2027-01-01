@@ -1,5 +1,12 @@
 # QDAS
 
+## Approved 4D component migration
+
+- The root `Info.plist` is authoritative at `21.0.0`; its `CFBundleShortVersionString` and `CFBundleVersion` must match `template.json` and `package.json`.
+- Release archives use `<name>.4dbase/Contents/`, including `Contents/Info.plist`, `Contents/Resources/`, `Contents/Libraries/`, and `Contents/<name>.4DZ`. Source component folders retain their original project layout.
+- **Build** is the only release dispatch. Its `mode` input defaults to `patch`; the integrated bump job reads the plist, commits and pushes synchronized source, and preflight/build/publication use the resulting SHA and prefix-free tag. `bump-version.yml` is retired. Earlier text describing a separate Bump workflow or an old package layout is superseded by this contract.
+
+
 A 4D component that reads and writes **Q-DAS ASCII Transfer Format** files:
 `.dfq`, or a `.dfd` / `.dfx` pair. It follows
 [4d-component-template](https://github.com/miyako/4d-component-template): 4D
@@ -64,7 +71,7 @@ stderr with a nonzero status.
 | `qdas-cli write --document d.json --output b.dfq [--values b.dfx] [--layout lines] [--encoding utf-8] [--date-order …] [--default-date-order …] [--overwrite]` | what was written |
 | `qdas-cli place --source f --output b.dfq [--values-source g --values b.dfx] [--overwrite]` | publishes files 4D has re-encoded |
 | `qdas-cli capabilities` | encodings, layouts, known fields |
-| `qdas-cli --version` | `{"protocol":1,"version":"0.1.0"}` |
+| `qdas-cli --version` | `{"protocol":1,"version":"21.0.0"}` |
 
 ## Build and test
 
@@ -95,7 +102,7 @@ Add the GitHub dependency in the host's Dependency manager, or in
 {
   "version": 2100,
   "dependencies": {
-    "qdas": {"github": "miyako/QDAS", "tag": "0.1.0"}
+    "qdas": {"github": "miyako/QDAS", "tag": "21.0.0"}
   }
 }
 ```
