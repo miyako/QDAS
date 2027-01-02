@@ -1,6 +1,6 @@
 {
   "name": "QDAS",
-  "version": "21.0.1",
+  "version": "21.0.2",
   "private": true,
   "description": "Read and write Q-DAS ASCII Transfer Format files (DFQ, DFD+DFX)",
   "license": "MIT",

@@ -71,7 +71,7 @@ stderr with a nonzero status.
 | `qdas-cli write --document d.json --output b.dfq [--values b.dfx] [--layout lines] [--encoding utf-8] [--date-order …] [--default-date-order …] [--overwrite]` | what was written |
 | `qdas-cli place --source f --output b.dfq [--values-source g --values b.dfx] [--overwrite]` | publishes files 4D has re-encoded |
 | `qdas-cli capabilities` | encodings, layouts, known fields |
-| `qdas-cli --version` | `{"protocol":1,"version":"21.0.1"}` |
+| `qdas-cli --version` | `{"protocol":1,"version":"21.0.2"}` |
 
 ## Build and test
 
@@ -102,7 +102,7 @@ Add the GitHub dependency in the host's Dependency manager, or in
 {
   "version": 2100,
   "dependencies": {
-    "qdas": {"github": "miyako/QDAS", "tag": "21.0.1"}
+    "qdas": {"github": "miyako/QDAS", "tag": "21.0.2"}
   }
 }
 ```

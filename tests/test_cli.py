@@ -57,7 +57,7 @@ class NativeContractTests(unittest.TestCase):
 
     def test_version(self):
         result = subprocess.run([str(self.executable), "--version"], capture_output=True, timeout=20)
-        self.assertEqual(result.stdout, b'{"protocol":1,"version":"21.0.1"}\n')
+        self.assertEqual(result.stdout, b'{"protocol":1,"version":"21.0.2"}\n')
 
     def test_fixtures_match_their_generator(self):
         for name, text in FIXTURES.items():

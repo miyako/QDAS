@@ -11,7 +11,7 @@ Windows pass `"Windows-x64"`.
 | `write(document; output; options)` | `{protocol, layout, encoding, bytes, characteristics, measurements}` |
 | `capabilities()` | Encodings, layouts, known value fields and compact line order |
 | `systemDateOrder()` | Returns Text, not an Object: `dmy`, `mdy` or `ymd` from the regional settings |
-| `version()` | `{protocol:1,version:"21.0.1"}` |
+| `version()` | `{protocol:1,version:"21.0.2"}` |
 
 `input` and `output` are `4D.File` or Text. Prefer `4D.File`: a relative Text path
 resolves in the executable's folder, not in the host.
