@@ -20,7 +20,12 @@ def git(root, *arguments):
 
 def dispatch_source(root, env=None):
     env = os.environ if env is None else env
-    ref, revision = env.get("GITHUB_REF", ""), env.get("GITHUB_SHA", "")
+    ref = env.get("GITHUB_REF", "")
+    # GitHub cannot override its default GITHUB_* variables at step level. The
+    # integrated Build bump therefore hands the post-bump commit to preflight
+    # through this dedicated variable; the bump job has none and still validates
+    # the immutable dispatch GITHUB_SHA.
+    revision = env.get("RELEASE_SOURCE_SHA") or env.get("GITHUB_SHA", "")
     if env.get("GITHUB_EVENT_NAME") != "workflow_dispatch" or not ref.startswith("refs/heads/"):
         raise ValueError("release actions require an explicitly selected branch dispatch")
     git(root, "check-ref-format", ref)

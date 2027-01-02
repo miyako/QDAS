@@ -102,7 +102,7 @@ Add the GitHub dependency in the host's Dependency manager, or in
 {
   "version": 2100,
   "dependencies": {
-    "qdas": {"github": "miyako/QDAS", "tag": "21.0.0"}
+    "qdas": {"github": "miyako/QDAS", "tag": "21.0.1"}
   }
 }
 ```

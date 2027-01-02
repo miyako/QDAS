@@ -384,8 +384,8 @@ def validate(root=ROOT):
         "windows_signing": "${{ steps.signing_policy.outputs.windows_signing }}"},
         "preflight outputs must identify the dispatch SHA/source version/policy")
     source = command(version, "release_source.py --repository")[1]
-    require(source.get("id") == "source" and source.get("env") == {"GH_TOKEN": "${{ github.token }}", "GITHUB_SHA": "${{ needs.bump.outputs.source_sha }}"},
-            "preflight must check authenticated remote availability")
+    require(source.get("id") == "source" and source.get("env") == {"GH_TOKEN": "${{ github.token }}", "RELEASE_SOURCE_SHA": "${{ needs.bump.outputs.source_sha }}"},
+            "preflight must check authenticated remote availability at the bumped source SHA")
     bump_job = build["jobs"]["bump"]
     bump_guard = bump_job["steps"][0]
     bump_guard_commands = [tokens for line in bump_guard.get("run", "").splitlines()

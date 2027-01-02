@@ -134,6 +134,22 @@ class ReleaseSourceTests(unittest.TestCase):
                 self.assertEqual(before, self.state())
         self.available.assert_not_called()
 
+    def test_dispatch_accepts_integrated_bump_sha_from_dedicated_variable(self):
+        head = self.git("rev-parse", "HEAD")
+        # GitHub ignores step-level GITHUB_SHA overrides, so the integrated
+        # Build bump hands the post-bump commit over explicitly.
+        env = self.env(GITHUB_SHA="0" * 40, RELEASE_SOURCE_SHA=head)
+        before = self.state()
+        self.assertEqual(release_source.dispatch_source(self.root, env),
+                         ("refs/heads/main", head))
+        self.assertEqual(before, self.state())
+        self.available.assert_not_called()
+        for bad in ("0" * 40, "abc1234", ""):
+            with self.subTest(bad=bad):
+                with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+                    release_source.dispatch_source(self.root, self.env(
+                        GITHUB_SHA="0" * 40, RELEASE_SOURCE_SHA=bad))
+
     def test_dispatch_rejects_wrong_head_invalid_sha_events_and_nonbranches(self):
         invalid = [
             {"GITHUB_SHA": "0" * 40}, {"GITHUB_SHA": "abc1234"},
